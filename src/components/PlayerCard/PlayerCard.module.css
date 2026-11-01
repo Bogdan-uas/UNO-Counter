@@ -1,0 +1,342 @@
+.card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Lets the open mode menu overlap the cards below */
+.card_raised {
+    z-index: 2;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background-color: #fff;
+}
+
+/* Placement & Info */
+.placement {
+    min-width: 56px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2e2f42;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+    margin-left: 32px;
+}
+
+.name_row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 28px;
+}
+
+.name {
+    min-width: 0;
+    margin-right: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #2e2f42;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.name_input {
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+    height: 28px;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 0 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #2e2f42;
+    outline: none;
+}
+
+.icon_button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: #808080;
+    transition: all 250ms ease-in-out;
+}
+
+.icon_button:hover {
+    background-color: #f1f4fd;
+    color: #747bff;
+}
+
+.delete_button:hover {
+    background-color: #ffeaea;
+    color: #fa5256;
+}
+
+.points {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: #2e2f42;
+}
+
+.points_label {
+    color: #808080;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: 16px;
+}
+
+.amount_input {
+    width: 64px;
+    height: 40px;
+    box-sizing: border-box;
+    border: 1px solid #808080;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 16px;
+    text-align: center;
+    transition: border-color 250ms ease-in-out;
+}
+
+.amount_input:hover,
+.amount_input:focus {
+    border-color: black;
+    outline: none;
+}
+
+.split_button {
+    position: relative;
+    display: flex;
+    margin-left: -16px;
+}
+
+.apply_button,
+.mode_button {
+    height: 40px;
+    border: none;
+    background-color: #747bff;
+    color: #f1f4fd;
+    transition: background-color 250ms ease-in-out;
+}
+
+.apply_button {
+    width: 44px;
+    border-radius: 8px 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mode_button {
+    width: 28px;
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apply_button:hover:not(:disabled),
+.mode_button:hover {
+    background-color: #0d6aff;
+}
+
+.apply_button:disabled {
+    background-color: #a9adff;
+    cursor: not-allowed;
+}
+
+.chevron {
+    transition: transform 200ms ease-in-out;
+}
+
+.chevron_open {
+    transform: rotate(180deg);
+}
+
+.mode_menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 140px;
+    padding: 4px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    animation: menuIn 150ms ease-out;
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mode_option {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    font-size: 15px;
+    text-align: left;
+    color: #2e2f42;
+}
+
+.mode_option:hover {
+    background-color: #f1f4fd;
+}
+
+.mode_option_active {
+    font-weight: 600;
+    color: #747bff;
+}
+
+.note_button {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #747bff;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #747bff;
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 250ms ease-in-out;
+}
+
+.note_button:hover,
+.note_button_active {
+    background-color: #747bff;
+    color: #fff;
+}
+
+/* Note panel rolling out from beneath the card */
+.note_panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin: 0 16px;
+    transition: grid-template-rows 350ms ease-in-out;
+}
+
+.note_panel_open {
+    grid-template-rows: 1fr;
+}
+
+.note_clip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.note_content {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 16px;
+    border: 1px solid #808080;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    background-color: #f1f4fd;
+    transform: translateY(-100%);
+    transition: transform 350ms ease-in-out;
+}
+
+.note_panel_open .note_content {
+    transform: translateY(0);
+}
+
+.note_input,
+.note_value {
+    width: 150px;
+    height: 36px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.note_input {
+    border: 1px solid black;
+    outline: none;
+}
+
+.note_value {
+    border: 1px solid transparent;
+    background: none;
+    font-weight: 600;
+    color: #2e2f42;
+    transition: border-color 250ms ease-in-out;
+}
+
+.note_value:hover {
+    border-color: #808080;
+}
+
+/* Phones: placement & name on top, controls stretched underneath */
+@media (max-width: 599px) {
+    .main {
+        flex-wrap: wrap;
+        padding: 10px 14px 14px;
+    }
+
+    .placement {
+        font-size: 32px;
+    }
+
+    .controls {
+        width: 100%;
+        gap: 8px;
+        margin-top: 10px;
+        margin-left: 0;
+    }
+
+    .amount_input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .split_button {
+        margin-left: 0;
+    }
+
+    .note_button {
+        flex-shrink: 0;
+        margin-left: 8px;
+    }
+
+    .note_panel {
+        margin: 0 12px;
+    }
+}

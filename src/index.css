@@ -69,3 +69,21 @@ a {
   clip: rect(0 0 0 0);
   overflow: hidden;
 }
+
+@media (max-width: 1023px) {
+  body {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  #root {
+    padding: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

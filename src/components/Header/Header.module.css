@@ -1,0 +1,112 @@
+.locked {
+    pointer-events: none;
+    background-color: #ccc;
+    color: #fff;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background-color: #fff;
+    border-bottom: solid 1px #2e2f42;
+    z-index: 998;
+}
+
+.bottom_buttons {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.restart_button {
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #f1f4fd;
+    background-color: #fa5256;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    border: none;
+    transition: all 500ms ease-in-out;
+}
+
+.restart_button:hover {
+    background-color: red;
+    color: #fff;
+}
+
+.gamble_button {
+    border-radius: 8px;
+    width: max-content;
+    padding: 8px 20px;
+    background-color: #747bff;
+    color: #f1f4fd;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    border: none;
+    transition: all 500ms ease-in-out;
+}
+
+.gamble_button:hover {
+    background-color: #0d6aff;
+    color: #fff;
+}
+
+.back_back_back_button {
+    color: #ebebeb;
+    background-color: tomato;
+}
+
+.back_back_back_button:hover {
+    background-color: rgb(255, 38, 0);
+    color: #fff;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #2e2f42;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo_icon {
+    flex-shrink: 0;
+}
+
+@media (max-width: 599px) {
+    .header {
+        height: auto;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .logo_text {
+        display: none;
+    }
+
+    .bottom_buttons {
+        gap: 8px;
+    }
+
+    .restart_button {
+        padding: 6px 10px;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+    }
+}

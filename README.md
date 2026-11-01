@@ -1,5 +1,5 @@
-# lemme-ges-ur-eij
+# UNO-Counter
 
-Is it even possible to guess the age of the person, using some power?
-
-You will find that out here.
+A points counter for a classic UNO game. I've created this to automize the
+points calculation in UNO, so it's not needed to calculate the points by
+yourself.
