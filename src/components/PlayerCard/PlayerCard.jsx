@@ -67,7 +67,6 @@ const PlayerCard = ({ player, placement, onChange, onApply, onDelete }) => {
     }, [isNameEditing]);
 
     const saveName = () => {
-        // Escape already closed the editor; ignore the blur that follows
         if (isNameEditCanceledRef.current) return;
 
         onChange({
