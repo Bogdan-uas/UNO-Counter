@@ -2,7 +2,6 @@
     position: relative;
     z-index: 1;
     display: flex;
-    flex-direction: column;
 }
 
 /* Lets the open mode menu overlap the cards below */
@@ -13,6 +12,8 @@
 .main {
     position: relative;
     z-index: 1;
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     padding: 12px 20px;
@@ -243,65 +244,86 @@
     color: #fff;
 }
 
-/* Note panel rolling out from beneath the card */
+/* Note panel rolling out from the right side of the card */
 .note_panel {
     display: grid;
-    grid-template-rows: 0fr;
-    margin: 0 16px;
-    transition: grid-template-rows 350ms ease-in-out;
+    grid-template-columns: 0fr;
+    margin-left: 0;
+    transition:
+        grid-template-columns 350ms ease-in-out,
+        margin-left 350ms ease-in-out;
 }
 
+/* Tucks the panel under the card's rounded corner */
 .note_panel_open {
-    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+    margin-left: -14px;
 }
 
+/* Zero own height: the card alone decides how tall the row is, the panel just stretches to it */
 .note_clip {
-    min-height: 0;
+    display: flex;
+    height: 0;
+    min-height: 100%;
+    min-width: 0;
     overflow: hidden;
 }
 
+/* Vertical padding equals the card's border + padding, so the number is as tall as the card's content */
 .note_content {
+    flex: 1;
     display: flex;
-    justify-content: flex-end;
-    padding: 10px 16px;
-    border: 1px solid #808080;
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    background-color: #f1f4fd;
-    transform: translateY(-100%);
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px 14px 34px;
+    border-radius: 0 12px 12px 0;
+    background-color: #747bff;
+    color: #fff;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transform: translateX(-100%);
     transition: transform 350ms ease-in-out;
 }
 
 .note_panel_open .note_content {
-    transform: translateY(0);
+    transform: translateX(0);
+}
+
+.note_long {
+    font-size: 36px;
 }
 
 .note_input,
 .note_value {
-    width: 150px;
-    height: 36px;
-    box-sizing: border-box;
-    border-radius: 8px;
-    padding: 0 10px;
-    font-size: 16px;
+    min-width: 1ch;
+    height: 1em;
+    border: none;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
     text-align: center;
 }
 
 .note_input {
-    border: 1px solid black;
+    field-sizing: content;
+    caret-color: #fff;
     outline: none;
 }
 
+.note_input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
 .note_value {
-    border: 1px solid transparent;
-    background: none;
-    font-weight: 600;
-    color: #2e2f42;
-    transition: border-color 250ms ease-in-out;
+    transition: opacity 250ms ease-in-out;
 }
 
 .note_value:hover {
-    border-color: #808080;
+    opacity: 0.8;
 }
 
 /* Phones: placement & name on top, controls stretched underneath */
@@ -312,7 +334,12 @@
     }
 
     .placement {
+        min-width: 0;
         font-size: 32px;
+    }
+
+    .info {
+        margin-left: 20px;
     }
 
     .controls {
@@ -336,7 +363,13 @@
         margin-left: 8px;
     }
 
-    .note_panel {
-        margin: 0 12px;
+    /* Width is the scarce side on phones, so the number is sized by it, not by the card's height */
+    .note_content {
+        padding: 12px 12px 16px 26px;
+        font-size: 48px;
+    }
+
+    .note_long {
+        font-size: 28px;
     }
 }

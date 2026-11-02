@@ -255,14 +255,15 @@ const PlayerCard = ({ player, placement, onChange, onApply, onDelete }) => {
                 inert={!isNoteOpen}
             >
                 <div className={css.note_clip}>
-                    <div className={css.note_content}>
+                    <div className={`${css.note_content} ${note.length > 3 ? css.note_long : ""}`}>
                         {isNoteInputShown ? (
                             <input
                                 ref={noteInputRef}
                                 className={css.note_input}
                                 type="text"
                                 inputMode="numeric"
-                                placeholder="Type a number"
+                                placeholder="0"
+                                size={Math.max(note.length, 1)}
                                 aria-label={`Note for ${name}`}
                                 value={note}
                                 onChange={(e) => onChange({ note: onlyDigits(e.target.value) })}
