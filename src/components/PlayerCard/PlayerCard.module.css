@@ -24,10 +24,10 @@
 /* Placement & Info */
 .placement {
     min-width: 56px;
-    font-size: 36px;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1.2;
-    color: #2e2f42;
+    color: #9a9cb0;
 }
 
 .info {
@@ -46,10 +46,10 @@
 .name {
     min-width: 0;
     margin-right: 4px;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: #2e2f42;
+    color: #5c5e73;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -96,13 +96,24 @@
     color: #fa5256;
 }
 
+/* The card's main focus */
 .points {
-    font-size: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     color: #2e2f42;
 }
 
 .points_label {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     color: #808080;
 }
 
@@ -279,7 +290,7 @@
     border-radius: 0 12px 12px 0;
     background-color: #747bff;
     color: #fff;
-    font-size: 52px;
+    font-size: 72px;
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -292,7 +303,7 @@
 }
 
 .note_long {
-    font-size: 36px;
+    font-size: 48px;
 }
 
 .note_input,
@@ -335,7 +346,11 @@
 
     .placement {
         min-width: 0;
-        font-size: 32px;
+        font-size: 26px;
+    }
+
+    .points {
+        font-size: 40px;
     }
 
     .info {
